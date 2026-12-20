@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#e4c8b4" />
+    <title>鼻头粉刺清除</title>
+    <script type="module" crossorigin src="./assets/index-D0jEZMG4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DdynRBMF.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage"></canvas>
+      <div id="hud" class="hud">
+        <div class="hud-left">
+          <div class="title-card">鼻头粉刺清除</div>
+          <button id="btn-rotate" class="mode-card" type="button">
+            <span class="mode-icon" aria-hidden="true">↻</span>
+            <span class="mode-label">转动脸</span>
+            <span id="rotate-hint" class="mode-hint">用手指滑</span>
+          </button>
+          <div class="stats-card">
+            <div>剩下 <strong id="stat-left">1543</strong> 根</div>
+            <div>挤出 <strong id="stat-out">0</strong> 根</div>
+            <div id="stat-longest" class="longest hidden">最长 <strong>0.0</strong>mm</div>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-switch" class="switch-btn" type="button" title="切换工具">
+            <span class="switch-icon">⇄</span>
+            <span>切换</span>
+          </button>
+          <div id="tool-chip" class="tool-chip">玻璃吸头</div>
+          <div class="suction-card">
+            <div class="suction-top">
+              <span class="nozzle-glyph" aria-hidden="true"></span>
+              <span id="suction-bars" class="bars" data-level="1">
+                <i></i><i></i><i></i><i></i>
+              </span>
+            </div>
+            <div id="suction-label" class="suction-label">弱</div>
+            <button id="btn-expand" class="expand-btn" type="button">展开</button>
+          </div>
+          <div id="menu" class="menu hidden">
+            <div class="power-grid">
+              <button type="button" data-suction="power">强力</button>
+              <button type="button" data-suction="strong">强</button>
+              <button type="button" data-suction="normal">普通</button>
+              <button type="button" data-suction="weak" class="active">弱</button>
+            </div>
+            <button id="btn-size" class="size-btn" type="button">
+              <span>吸头</span>
+              <strong id="size-label">极粗</strong>
+            </button>
+            <div class="menu-actions">
+              <button id="btn-view" type="button">查看</button>
+              <button id="btn-dump" type="button">取出</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <button id="btn-mute" class="icon-btn" type="button" aria-label="声音">🔊</button>
+          <button id="btn-collapse" class="icon-btn" type="button" aria-label="收起界面">⌄</button>
+        </div>
+      </div>
+
+      <div id="haul-modal" class="modal hidden">
+        <div class="modal-card">
+          <h2>本次收获</h2>
+          <p id="haul-summary">已收集 0 根</p>
+          <div id="haul-bars" class="haul-bars"></div>
+          <canvas id="haul-jar" width="280" height="180"></canvas>
+          <button id="btn-close-haul" type="button">关闭</button>
+        </div>
+      </div>
+
+      <div id="complete-modal" class="modal hidden">
+        <div class="modal-card complete">
+          <h2>鼻头清干净了</h2>
+          <p id="complete-summary"></p>
+          <button id="btn-again" type="button">再来一次</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
